@@ -1,8 +1,237 @@
-<section id="veille" class="reveal">
- <h2>Veille technologique</h2>
- <div class="card">
-  <h3>L'actualité des cyberattaques en France</h3>
-  <p>Suivi des ransomwares visant hôpitaux, mairies et collectivités, des fuites de données et des alertes de l'ANSSI.</p>
-  <p style="margin-top:14px"><a class="btn primary" href="veille.html">Voir ma veille</a></p>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veille technologique - Christiana Akuteye</title>
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#22304a;--text:#e6ebf5;--muted:#93a1bd;--accent:#4f9cff;--accent2:#7c5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+section{padding:55px 20px;max-width:1000px;margin:auto}
+h2{font-size:1.7rem;margin-bottom:26px}
+h2::after{content:"";display:block;width:50px;height:4px;border-radius:2px;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-weight:700;color:var(--accent)}
+.links{display:flex;gap:18px;list-style:none}
+.links a{color:var(--muted);font-size:.93rem}
+.links a:hover,.links a.active{color:var(--text)}
+.links a.active{border-bottom:2px solid var(--accent)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+header.hero{padding:130px 20px 30px;max-width:1000px;margin:auto}
+.tag{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:.85rem}
+header.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:10px 0 14px}
+header.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.hero p{color:var(--muted);max-width:680px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;border:1px solid var(--accent);margin:18px 10px 0 0;transition:.2s}
+.btn.primary{background:var(--accent);color:#06101f}
+.btn:hover{transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:.2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p,.card li,.muted{color:var(--muted);font-size:.93rem}
+.card ul{padding-left:18px;margin-top:6px}
+.big{font-size:1.9rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2;margin-bottom:6px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#06101f;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;transition:.2s}
+.entry:hover{border-color:var(--accent)}
+.entry .date{color:var(--accent);font-size:.85rem;font-weight:600}
+.entry h3{font-size:1.05rem;margin:2px 0 6px}
+.entry p{color:var(--muted);font-size:.93rem}
+.entry .src{display:inline-block;margin:8px 12px 0 0;font-size:.85rem;color:var(--accent);border-bottom:1px dashed var(--accent)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.9rem}
+.sources a{color:var(--accent)}
+footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+footer a{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:860px){
+ .burger{display:block}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nav">
+ <a href="index.html" class="logo">C.AKUTEYE</a>
+ <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+ <ul class="links" id="menu" onclick="this.classList.remove('open')">
+  <li><a href="index.html#about">À propos</a></li>
+  <li><a href="ecole.html">École</a></li>
+  <li><a href="index.html#skills">Compétences</a></li>
+  <li><a href="index.html#parcours">Parcours</a></li>
+  <li><a href="index.html#projects">Réalisations</a></li>
+  <li><a href="veille.html" class="active">Veille</a></li>
+  <li><a href="e5.html">E5</a></li>
+  <li><a href="index.html#contact">Contact</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero">
+ <span class="tag">VEILLE TECHNOLOGIQUE · BTS SIO SISR</span>
+ <h1>L'actualité des <span>cyberattaques en France</span></h1>
+ <p>Suivi des ransomwares visant hôpitaux, mairies et collectivités, des fuites de données et des alertes de l'ANSSI. Dernière mise à jour : 2 décembre 2026.</p>
+ <a class="btn primary" href="#journal">Voir le journal de veille</a>
+ <a class="btn" href="index.html">← Retour à l'accueil</a>
+</header>
+
+<section id="sujet" class="reveal">
+ <h2>Présentation du sujet</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Pourquoi ce sujet ?</h3>
+   <p>La France est une cible majeure des cyberattaques. Les organisations que je suivrai dans mon futur métier (entreprises, mairies, hôpitaux) sont directement concernées : comprendre les menaces permet de mieux protéger un système d'information.</p>
+  </div>
+  <div class="card">
+   <h3>Problématique</h3>
+   <p>Comment l'évolution des cyberattaques en France (rançongiciels, fuites de données, sabotage) oblige-t-elle les organisations à renforcer leur sécurité, et quel est le rôle d'un technicien SISR ?</p>
+  </div>
+  <div class="card">
+   <h3>Thèmes suivis</h3>
+   <ul>
+    <li>Rançongiciels (ransomware)</li>
+    <li>Fuites et violations de données</li>
+    <li>Attaques contre les collectivités et la santé</li>
+    <li>Alertes et rapports de l'ANSSI et de la CNIL</li>
+   </ul>
+  </div>
  </div>
 </section>
+
+<section id="methode" class="reveal">
+ <h2>Méthode de veille</h2>
+ <div class="grid">
+  <div class="card step"><div class="num">D</div><div><h3>Définir</h3><p>Choisir le sujet et la problématique, et fixer ce que je cherche à suivre.</p></div></div>
+  <div class="card step"><div class="num">I</div><div><h3>Identifier</h3><p>Repérer les sources fiables : institutions et médias spécialisés.</p></div></div>
+  <div class="card step"><div class="num">R</div><div><h3>Rechercher</h3><p>Collecter régulièrement les articles et alertes avec un agrégateur de flux RSS.</p></div></div>
+  <div class="card step"><div class="num">E</div><div><h3>Exploiter</h3><p>Trier, résumer et analyser les informations, puis les restituer dans ce journal.</p></div></div>
+ </div>
+ <p class="muted" style="margin-top:16px">Rythme : un point de veille toutes les 2 à 3 semaines, restitué dans le dossier E5.</p>
+ <div class="chips" style="margin-top:16px">
+  <span class="chip">CERT-FR / ANSSI</span>
+  <span class="chip">CNIL</span>
+  <span class="chip">Cybermalveillance.gouv.fr</span>
+  <span class="chip">LeMagIT</span>
+  <span class="chip">ZDNet</span>
+  <span class="chip">Le Monde Informatique</span>
+ </div>
+</section>
+
+<section id="chiffres" class="reveal">
+ <h2>Chiffres et faits clés</h2>
+ <div class="grid">
+  <div class="card"><div class="big">2 730</div><p>violations de données signalées à la CNIL au 1er trimestre 2026, contre 2 500 un an plus tôt.</p></div>
+  <div class="card"><div class="big">≈ 12 M</div><p>de particuliers concernés par une attaque massive visant l'ANTS en avril 2026.</p></div>
+  <div class="card"><div class="big">≈ 700</div><p>sites de la grande distribution touchés en octobre 2026 par une attaque sur des contrôleurs de froid.</p></div>
+  <div class="card"><div class="big">42 M€</div><p>d'amende CNIL contre Free Mobile et Free (janvier 2026) pour violation de données.</p></div>
+ </div>
+</section>
+
+<section id="journal" class="reveal">
+ <h2>Journal de veille</h2>
+
+ <div class="entry">
+  <div class="date">17 – 19 novembre 2026 <span class="badge">Réglementation</span></div>
+  <h3>Le gouvernement juge la menace « grave et inédite »</h3>
+  <p>Le Premier ministre qualifie le niveau de la menace cyber de grave et inédit. Le projet de loi sur la résilience des infrastructures critiques et le renforcement de la cybersécurité a été adopté en première lecture à l'Assemblée nationale le 17 novembre : il doit imposer de nouvelles obligations à de nombreuses organisations.</p>
+  <a class="src" href="https://kulturegeek.fr/news-364398/cyberattaques-france-menace-niveau-grave-inedit-premier-ministre" target="_blank" rel="noopener">Source : KultureGeek</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">11 – 16 novembre 2026 <span class="badge">Entreprise</span></div>
+  <h3>Le groupe Ipsos touché par une cyberattaque</h3>
+  <p>Le bureau d'études a annoncé avoir identifié le 11 novembre un incident de cybersécurité sur un système d'information interne et avoir déposé plainte.</p>
+  <a class="src" href="https://www.dhnet.be/dernieres-depeches/2026/11/16/le-bureau-detudes-ipsos-dit-avoir-ete-touche-par-une-cyberattaque-LMS2KCNU7JBJ3JBL2KXEJCLPKA/" target="_blank" rel="noopener">Source : DH / dépêche</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">7 – 8 novembre 2026 <span class="badge">Collectivité</span></div>
+  <h3>Cyberattaque contre la mairie de Chambourcy (Yvelines)</h3>
+  <p>Le réseau informatique de la mairie a été coupé de façon préventive après l'attaque. Les services ont basculé en grande partie en mode papier. La commune invite à signaler toute sollicitation suspecte sur cybermalveillance.gouv.fr.</p>
+  <a class="src" href="https://www.infosyvelines.fr/articles/chambourcy-mairie-victime-cyberattaque-services-mode" target="_blank" rel="noopener">Source : Infos Yvelines</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">9 novembre 2026 <span class="badge">Sabotage</span></div>
+  <h3>La France attribue à l'Iran une attaque contre des contrôleurs de froid</h3>
+  <p>L'ANSSI a été alertée le 12 octobre d'une attaque visant les contrôleurs de froid d'environ 700 sites de la grande distribution, compromis dans la nuit du 11 au 12 octobre. La France a attribué ces attaques à l'Iran le 9 novembre et annonce vouloir proposer de nouvelles sanctions à ses partenaires européens.</p>
+  <a class="src" href="https://cyber.gouv.fr/actualites/campagnes-de-d%C3%A9stabilisation-et-sabotage-men%C3%A9es-%C3%A0-lencontre-des-int%C3%A9r%C3%AAts-fran%C3%A7ais-par-la-r%C3%A9publique-islamique-diran/" target="_blank" rel="noopener">Source : ANSSI</a>
+  <a class="src" href="https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france" target="_blank" rel="noopener">Source : Diplomatie.gouv.fr</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">Mai 2026 <span class="badge">Données personnelles</span></div>
+  <h3>La CNIL va renforcer ses contrôles après une année record de violations de données</h3>
+  <p>Face à l'explosion des violations signalées en 2025, la CNIL annonce davantage de contrôles et de sanctions, avec la cybersécurité au cœur de son action en 2026.</p>
+  <a class="src" href="https://www.maire-info.com/numerique/face-un-nombre-record-violations-donnees-en-2025-la-cnil-va-renforcer-ses-controles-article-30796" target="_blank" rel="noopener">Source : Maire-info</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">Avril 2026 <span class="badge">Fuite de données</span></div>
+  <h3>Attaque massive contre l'ANTS</h3>
+  <p>L'agence qui gère les titres sécurisés a été visée par une attaque portant sur les données de près de 12 millions de particuliers, selon une question parlementaire.</p>
+  <a class="src" href="https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE15645.pdf" target="_blank" rel="noopener">Source : Assemblée nationale</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">11 mars 2026 <span class="badge">Rapport</span></div>
+  <h3>Panorama de la cybermenace 2025 de l'ANSSI</h3>
+  <p>L'ANSSI dresse le bilan d'une année marquée par une menace toujours présente et qui se diversifie. Les attaques par rançongiciel sont légèrement en baisse par rapport à 2024, mais les incidents d'exfiltration de données ont nettement augmenté.</p>
+  <a class="src" href="https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/" target="_blank" rel="noopener">Source : ANSSI</a>
+ </div>
+
+ <div class="entry">
+  <div class="date">Janvier 2026 <span class="badge">Sanctions</span></div>
+  <h3>La CNIL sanctionne Free (42 M€) et France Travail (5 M€)</h3>
+  <p>Deux amendes pour des mesures insuffisantes de sécurité des données : 42 millions d'euros contre Free Mobile et Free, et 5 millions d'euros contre France Travail (sanction du 22 janvier).</p>
+  <a class="src" href="https://www.cnil.fr/en/tag/Violation%2Bde%2Bdonn%C3%A9es?page=1" target="_blank" rel="noopener">Source : CNIL</a>
+ </div>
+</section>
+
+<section id="enjeux" class="reveal">
+ <h2>Ce que j'en retiens pour le métier SISR</h2>
+ <div class="grid">
+  <div class="card"><h3>Tendance</h3><p>Les attaques ne visent plus seulement à chiffrer des données : le vol de données et le sabotage prennent de l'ampleur.</p></div>
+  <div class="card"><h3>Toutes les structures sont ciblées</h3><p>Entreprises, mairies, santé, grande distribution : aucune organisation n'est à l'abri.</p></div>
+  <div class="card">
+   <h3>Bonnes pratiques</h3>
+   <ul>
+    <li>Sauvegardes régulières et testées</li>
+    <li>Mises à jour et gestion des correctifs</li>
+    <li>Authentification forte et droits limités (AD, GPO)</li>
+    <li>Segmentation du réseau</li>
+    <li>Sensibilisation des utilisateurs</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="sources" class="reveal sources">
+ <h2>Sources consultées</h2>
+ <div class="card">
+  <ul>
+   <li><a href="https://cyber.gouv.fr" target="_blank" rel="noopener">ANSSI / CERT-FR</a> – rapports et alertes</li>
+   <li><a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a> – violations de données et sanctions</li>
+   <li><a href="https://www.cybermalveillance.gouv.fr" target="_blank" rel="noopener">Cybermalveillance.gouv.fr</a> – assistance aux victimes</li>
+   <li>Presse spécialisée : LeMagIT, ZDNet, Le Monde Informatique</li>
+  </ul>
+ </div>
+</section>
+
+<footer>© 2026 Christiana Emelia Akuteye. Tous droits réservés. · <a href="index.html">Retour à l'accueil</a></footer>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
