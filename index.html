@@ -13,18 +13,23 @@ a{color:inherit;text-decoration:none}
 section{padding:80px 20px;max-width:1000px;margin:auto}
 h2{font-size:1.8rem;margin-bottom:28px}
 h2::after{content:"";display:block;width:50px;height:4px;border-radius:2px;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
 .logo{font-weight:700;color:var(--accent)}
-.links{display:flex;gap:20px;list-style:none}
-.links a{color:var(--muted);font-size:.95rem}
+.links{display:flex;gap:18px;list-style:none}
+.links a{color:var(--muted);font-size:.93rem}
 .links a:hover{color:var(--text)}
 .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
-#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#home{min-height:100vh;display:flex;align-items:center;gap:48px;padding-top:110px}
+#home .txt{flex:1}
 #home .tag{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:.85rem}
-#home h1{font-size:clamp(2.2rem,7vw,3.8rem);margin:10px 0}
+#home h1{font-size:clamp(2.2rem,7vw,3.8rem);margin:10px 0;line-height:1.15}
 #home h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-#home p{color:var(--muted);max-width:560px;margin-bottom:28px}
+#home .lead{color:var(--muted);max-width:560px;margin-bottom:22px;font-size:1.05rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.fact{background:var(--card);border:1px solid var(--line);padding:7px 15px;border-radius:999px;font-size:.88rem}
+.fact b{color:var(--accent)}
+.avatar{flex:0 0 220px;height:220px;border-radius:50%;display:grid;place-items:center;font-size:4rem;font-weight:800;color:#06101f;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 8px rgba(79,156,255,.12),0 20px 60px rgba(79,156,255,.2)}
 .btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;border:1px solid var(--accent);margin:0 10px 10px 0;transition:.2s}
 .btn.primary{background:var(--accent);color:#06101f}
 .btn:hover{transform:translateY(-2px)}
@@ -33,6 +38,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.9);
 .card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .card h3{font-size:1.05rem;margin-bottom:6px}
 .card p,.muted{color:var(--muted);font-size:.93rem}
+.lbl{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.about p{color:var(--muted);margin-bottom:14px;max-width:760px}
+.about p b{color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .chip{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.9rem}
 .soon{opacity:.7;border-style:dashed}
@@ -47,44 +55,71 @@ nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.9);
 footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
 .reveal{opacity:0;transform:translateY(24px);transition:.7s}
 .reveal.show{opacity:1;transform:none}
-@media(max-width:720px){
+@media(max-width:860px){
  .burger{display:block}
  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line)}
  .links.open{display:flex}
+ #home{flex-direction:column-reverse;align-items:flex-start;gap:28px;padding-top:100px}
+ .avatar{flex:0 0 130px;width:130px;height:130px;font-size:2.4rem}
 }
 </style>
 </head>
 <body>
 
 <nav><div class="nav">
- <a href="#home" class="logo">C.AKUTEYE</a>
+ <a href="index.html" class="logo">C.AKUTEYE</a>
  <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
  <ul class="links" id="menu" onclick="this.classList.remove('open')">
   <li><a href="#about">À propos</a></li>
+  <li><a href="ecole.html">École</a></li>
   <li><a href="#skills">Compétences</a></li>
   <li><a href="#parcours">Parcours</a></li>
   <li><a href="#projects">Réalisations</a></li>
-  <li><a href="#veille">Veille</a></li>
+  <li><a href="veille.html">Veille</a></li>
   <li><a href="e5.html">E5</a></li>
   <li><a href="#contact">Contact</a></li>
  </ul>
 </div></nav>
 
 <section id="home">
- <span class="tag">PORTFOLIO BTS SIO · OPTION SISR</span>
- <h1>Christiana Emelia <span>Akuteye</span></h1>
- <p>Étudiante en 2e année de BTS SIO, je me forme aux solutions d'infrastructure, systèmes et réseaux. Bienvenue sur mon portfolio.</p>
- <div>
-  <a class="btn primary" href="#about">Découvrir mon profil</a>
-  <a class="btn" href="assets/CV_Christiana_Akuteye.pdf" download>Télécharger mon CV</a>
-  <a class="btn" href="#contact">Me contacter</a>
-  <a class="btn" href="e5.html">Accès E5</a>
+ <div class="txt">
+  <span class="tag">PORTFOLIO · BTS SIO OPTION SISR</span>
+  <h1>Christiana Emelia <span>Akuteye</span></h1>
+  <p class="lead">Étudiante en 2e année de BTS SIO, je me forme à l'installation, l'administration et la sécurité des systèmes et des réseaux informatiques. Bienvenue sur mon portfolio.</p>
+  <div class="facts">
+   <span class="fact"><b>BTS SIO</b> · option SISR</span>
+   <span class="fact"><b>2e année</b> · 2026 – 2027</span>
+   <span class="fact"><b>ITIS</b> · Évry-Courcouronnes</span>
+  </div>
+  <div>
+   <a class="btn primary" href="#about">Découvrir mon profil</a>
+   <a class="btn" href="assets/CV_Christiana_Akuteye.pdf" download>Télécharger mon CV</a>
+   <a class="btn" href="veille.html">Ma veille</a>
+   <a class="btn" href="e5.html">Accès E5</a>
+  </div>
+ </div>
+ <div class="avatar" aria-hidden="true">CA</div>
+</section>
+
+<section id="about" class="reveal about">
+ <h2>À propos de moi</h2>
+ <p>Je m'appelle <b>Christiana Emelia Akuteye</b>, j'ai 21 ans et je suis étudiante en <b>BTS Services Informatiques aux Organisations (SIO), option SISR</b> (Solutions d'Infrastructure, Systèmes et Réseaux) à ITIS, à Évry-Courcouronnes.</p>
+ <p>Mon parcours m'a menée du baccalauréat général à une première année en réseau et génie logiciel en Côte d'Ivoire, puis à une première année de BTS SIO à Paris. Ces étapes m'ont donné des bases solides en informatique et en réseaux.</p>
+ <p>Je m'intéresse à l'<b>administration des systèmes</b>, aux <b>réseaux</b> et à la <b>sécurité informatique</b>. Lors de mon stage chez AG Consulting, j'ai installé et mis à jour des postes, assisté des utilisateurs et participé à la gestion du parc informatique.</p>
+ <div class="grid" style="margin-top:26px">
+  <div class="card"><div class="lbl">Formation</div><h3>BTS SIO – SISR</h3><p>2e année, 2026 – 2027</p></div>
+  <div class="card"><div class="lbl">École</div><h3>ITIS</h3><p>Évry-Courcouronnes</p></div>
+  <div class="card"><div class="lbl">Expérience</div><h3>Stage chez AG Consulting</h3><p>Juin – juillet 2026</p></div>
  </div>
 </section>
 
-<section id="about" class="reveal">
- <h2>À propos de moi</h2>
- <p>Christiana Emelia Akuteye, 21 ans, étudiante en BTS SIO option SISR à ITIS , je m'intéresse à l'administration des systèmes, aux réseaux et à la sécurité informatique. J'ai effectué un stage chez AG Consulting où j'ai installé et mis à jour des postes, assisté des utilisateurs et participé à la gestion du parc informatique.</p>
+<section id="ecole" class="reveal">
+ <h2>Mon école : ITIS</h2>
+ <div class="card">
+  <h3>Institut des technologies informatiques et des services aux entreprises</h3>
+  <p>Centre de formation d'apprentis situé à Évry-Courcouronnes (Essonne), où je prépare la deuxième année de mon BTS SIO.</p>
+  <p style="margin-top:14px"><a class="btn primary" href="ecole.html">Découvrir mon école</a></p>
+ </div>
 </section>
 
 <section id="skills" class="reveal">
@@ -107,7 +142,7 @@ footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px sol
  <h3 class="sub">Formation</h3>
  <div class="pcard"><div class="ico">IT</div><div>
   <div class="date">2026 – 2027</div><h4>BTS SIO – option SISR (2e année)</h4>
-  <div class="where">ITIS – Brétigny-sur-Orge</div>
+  <div class="where">ITIS – Évry-Courcouronnes</div>
   <p class="muted">Solutions d'infrastructure, systèmes et réseaux.</p></div></div>
  <div class="pcard"><div class="ico">DI</div><div>
   <div class="date">2025 – 2026</div><h4>BTS SIO (1re année)</h4>
@@ -139,9 +174,11 @@ footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px sol
  <h2>Veille technologique</h2>
  <div class="card">
   <h3>L'actualité des cyberattaques en France</h3>
-  <p>Suivi des ransomwares visant hôpitaux, mairies et collectivités, des fuites de données et des alertes de l'ANSSI. Sources : CERT-FR, LeMagIT, ZDNet, Le Monde Informatique.</p>
+  <p>Suivi des ransomwares visant hôpitaux, mairies et collectivités, des fuites de données et des alertes de l'ANSSI.</p>
+  <p style="margin-top:14px"><a class="btn primary" href="veille.html">Voir ma veille</a></p>
  </div>
 </section>
+
 <section id="e5" class="reveal">
  <h2>Épreuve E5</h2>
  <div class="card">
@@ -150,6 +187,7 @@ footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px sol
   <p style="margin-top:14px"><a class="btn primary" href="e5.html">Accéder à l'épreuve E5</a></p>
  </div>
 </section>
+
 <section id="contact" class="reveal contact">
  <h2>Me contacter</h2>
  <div class="grid">
