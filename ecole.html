@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon école ITIS - Christiana Akuteye</title>
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#22304a;--text:#e6ebf5;--muted:#93a1bd;--accent:#4f9cff;--accent2:#7c5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+section{padding:50px 20px;max-width:1000px;margin:auto}
+h2{font-size:1.7rem;margin-bottom:26px}
+h2::after{content:"";display:block;width:50px;height:4px;border-radius:2px;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-weight:700;color:var(--accent)}
+.links{display:flex;gap:18px;list-style:none}
+.links a{color:var(--muted);font-size:.93rem}
+.links a:hover,.links a.active{color:var(--text)}
+.links a.active{border-bottom:2px solid var(--accent)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+header.hero{padding:130px 20px 20px;max-width:1000px;margin:auto}
+.tag{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:.85rem}
+header.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:10px 0 14px}
+header.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.hero p{color:var(--muted);max-width:680px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;border:1px solid var(--accent);margin:18px 10px 0 0;transition:.2s}
+.btn.primary{background:var(--accent);color:#06101f}
+.btn:hover{transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:.2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p,.card li{color:var(--muted);font-size:.93rem}
+.card p{margin-bottom:8px}
+.card ul{padding-left:18px;margin-top:6px}
+.lbl{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{background:var(--bg);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:.88rem}
+footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+footer a{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:860px){
+ .burger{display:block}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nav">
+ <a href="index.html" class="logo">C.AKUTEYE</a>
+ <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+ <ul class="links" id="menu" onclick="this.classList.remove('open')">
+  <li><a href="index.html#about">À propos</a></li>
+  <li><a href="ecole.html" class="active">École</a></li>
+  <li><a href="index.html#skills">Compétences</a></li>
+  <li><a href="index.html#parcours">Parcours</a></li>
+  <li><a href="index.html#projects">Réalisations</a></li>
+  <li><a href="veille.html">Veille</a></li>
+  <li><a href="e5.html">E5</a></li>
+  <li><a href="index.html#contact">Contact</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero">
+ <span class="tag">MON ÉCOLE</span>
+ <h1>ITIS · <span>Évry-Courcouronnes</span></h1>
+ <p>Institut des technologies informatiques et des services aux entreprises. C'est dans cet établissement que je prépare la deuxième année de mon BTS SIO option SISR.</p>
+ <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=ITIS+%C3%89vry-Courcouronnes" target="_blank" rel="noopener">Voir sur la carte</a>
+ <a class="btn" href="index.html">← Retour à l'accueil</a>
+</header>
+
+<section class="reveal">
+ <h2>L'établissement en bref</h2>
+ <div class="grid">
+  <div class="card"><div class="lbl">Nom</div><h3>ITIS</h3><p>Institut des technologies informatiques et des services aux entreprises.</p></div>
+  <div class="card"><div class="lbl">Statut</div><h3>Centre de formation d'apprentis</h3><p>Formation en lien avec le monde de l'entreprise.</p></div>
+  <div class="card"><div class="lbl">Lieu</div><h3>Évry-Courcouronnes</h3><p>Essonne (91).</p></div>
+  <div class="card"><div class="lbl">Ma formation</div><h3>BTS SIO – SISR</h3><p>2e année, 2026 – 2027.</p></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <h2>Le BTS SIO</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Un diplôme Bac +2</h3>
+   <p>Le BTS Services Informatiques aux Organisations (SIO) se prépare en deux ans. Il propose deux options : SISR (Solutions d'Infrastructure, Systèmes et Réseaux) et SLAM (Solutions Logicielles et Applications Métiers).</p>
+  </div>
+  <div class="card">
+   <h3>Mon option : SISR</h3>
+   <p>Le technicien SISR installe, administre et assure la maintenance des équipements et des réseaux informatiques d'une organisation.</p>
+  </div>
+  <div class="card">
+   <h3>Trois blocs de compétences</h3>
+   <ul>
+    <li>Support et mise à disposition de services informatiques</li>
+    <li>Administration des systèmes et des réseaux</li>
+    <li>Cybersécurité des services informatiques</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="reveal">
+ <h2>Ce que j'y apprends</h2>
+ <div class="card">
+  <p>Mes travaux pratiques à ITIS s'inscrivent dans le cadre de l'entreprise fictive Medilog Services. Ils couvrent notamment :</p>
+  <div class="chips">
+   <span class="chip">Virtualisation (Proxmox VE, VirtualBox)</span>
+   <span class="chip">Active Directory</span>
+   <span class="chip">DNS / DHCP</span>
+   <span class="chip">GPO</span>
+   <span class="chip">Serveur de fichiers (Samba, NFS)</span>
+   <span class="chip">Réseau multi-sites (Packet Tracer)</span>
+   <span class="chip">Veille technologique</span>
+  </div>
+  <p style="margin-top:14px"><a class="btn primary" style="margin-top:0" href="index.html#projects">Voir mes réalisations</a></p>
+ </div>
+</section>
+
+<footer>© 2026 Christiana Emelia Akuteye. Tous droits réservés. · <a href="index.html">Retour à l'accueil</a></footer>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
