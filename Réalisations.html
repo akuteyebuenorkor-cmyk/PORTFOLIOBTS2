@@ -1,1 +1,213 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réalisations - Christiana Akuteye</title>
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#22304a;--text:#e6ebf5;--muted:#93a1bd;--accent:#4f9cff;--accent2:#7c5cff;--ok:#3ddc97;--warn:#ffb74d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(11,18,32,.95);border-bottom:1px solid var(--line)}
+.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-weight:700;color:var(--accent)}
+.links{display:flex;gap:16px;list-style:none}
+.links a{color:var(--muted);font-size:.9rem;padding-bottom:2px}
+.links a:hover,.links a.active{color:var(--text);border-bottom:2px solid var(--accent)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+header.hero{padding:130px 20px 20px;max-width:1000px;margin:auto}
+.tag{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:.85rem}
+header.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:10px 0 14px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.hero p{color:var(--muted);max-width:680px}
+section{padding:20px 20px 60px;max-width:1000px;margin:auto}
+.tabs{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:9px 20px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.tab.on{border-color:var(--accent);color:var(--text)}
+.year{display:none}.year.on{display:block}
+details.tp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+details.tp[open]{border-color:var(--accent)}
+details.tp summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+details.tp summary::-webkit-details-marker{display:none}
+details.tp summary h3{font-size:1.1rem}
+.meta{color:var(--muted);font-size:.85rem}
+.status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid}
+.status.done{color:var(--ok);border-color:var(--ok)}
+.status.wip{color:var(--warn);border-color:var(--warn)}
+.tpbody{padding:0 20px 20px}
+.tpbody p,.tpbody li{color:var(--muted);font-size:.93rem}
+.tpbody ul{padding-left:18px;margin:6px 0}
+.tpbody h4{color:var(--accent);margin:22px 0 8px;font-size:1rem}
+.tpbody code{background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.85rem;color:var(--text)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0}
+.gal figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal img{width:100%;display:block}
+.gal figcaption{padding:10px 12px;font-size:.85rem;color:var(--muted);line-height:1.4}
+.tablewrap{overflow-x:auto;margin:12px 0}
+.tablewrap table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tablewrap th,.tablewrap td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.tablewrap th{background:var(--bg);color:var(--accent)}
+.todo{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:.93rem;margin-bottom:14px}
+footer{text-align:center;padding:30px 20px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+footer a{color:var(--accent)}
+@media(max-width:860px){
+ .burger{display:block}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nav">
+ <a href="index.html" class="logo">C.AKUTEYE</a>
+ <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+ <ul class="links" id="menu" onclick="this.classList.remove('open')">
+  <li><a href="index.html#about">À propos</a></li>
+  <li><a href="ecole.html">École</a></li>
+  <li><a href="index.html#skills">Compétences</a></li>
+  <li><a href="index.html#parcours">Parcours</a></li>
+  <li><a href="realisations.html" class="active">Réalisations</a></li>
+  <li><a href="veille.html">Veille</a></li>
+  <li><a href="e5.html">E5</a></li>
+  <li><a href="index.html#contact">Contact</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero">
+ <span class="tag">RÉALISATIONS · MEDILOG SERVICES</span>
+ <h1>Mes <span>réalisations</span></h1>
+ <p>Les travaux pratiques réalisés en BTS SIO option SISR. Choisis une année, puis clique sur un TP pour afficher son détail.</p>
+</header>
+
+<section>
+ <div class="tabs">
+  <button class="tab" data-year="y1">1re année</button>
+  <button class="tab on" data-year="y2">2e année · ITIS</button>
+ </div>
+
+ <!-- 1re ANNEE -->
+ <div class="year" id="y1">
+  <div class="todo">Projets de 1re année (Diderot) : à compléter.</div>
+ </div>
+
+ <!-- 2e ANNEE -->
+ <div class="year on" id="y2">
+
+  <details class="tp">
+   <summary><h3>TP1 · Virtualisation avec Proxmox VE</h3><span><span class="meta">Novembre 2026</span> <span class="status wip">En cours</span></span></summary>
+   <div class="tpbody">
+    <p>Installation d'un hyperviseur Proxmox VE sur le serveur physique de la baie du laboratoire, puis création des machines virtuelles SRV-DC01 (Windows Server 2022) et SRV-FS01 (Debian 12), avec un snapshot avant l'installation d'Active Directory.</p>
+   </div>
+  </details>
+
+  <details class="tp">
+   <summary><h3>TP2 · Active Directory, DNS et DHCP</h3><span><span class="meta">Octobre 2026</span> <span class="status done">Réalisé</span></span></summary>
+   <div class="tpbody">
+    <p>Mise en place du domaine <b>medilog.local</b> sur une maquette VirtualBox : serveur SRV-DC01 (Active Directory, DNS, DHCP) et poste client PC-CLIENT joint au domaine. Difficulté rencontrée : les machines ne se répondaient pas au ping, à cause du pare-feu de PC-CLIENT.</p>
+   </div>
+  </details>
+
+  <details class="tp">
+   <summary><h3>TP3 · Stratégies de groupe (GPO)</h3><span><span class="meta">Octobre – novembre 2026</span> <span class="status done">Terminé</span></span></summary>
+   <div class="tpbody">
+    <p>Création des utilisateurs par script PowerShell, GPO de sécurité liée au domaine et GPO de restriction du Panneau de configuration pour l'unité d'organisation Commercial, vérifiée avec un utilisateur du service.</p>
+   </div>
+  </details>
+
+  <details class="tp">
+   <summary><h3>TP4 · Serveur de fichiers (Samba et NFS)</h3><span><span class="meta">Novembre – décembre 2026</span> <span class="status wip">En cours</span></span></summary>
+   <div class="tpbody">
+    <p>Serveur de fichiers SRV-FS01 sous Debian 12 intégré au domaine : installation de Samba, Winbind, Kerberos et NFS déjà faite. Restent la jonction au domaine, les partages et les droits par groupes.</p>
+   </div>
+  </details>
+
+  <details class="tp" open>
+   <summary><h3>TP5 · Réseau multi-sites sécurisé (Packet Tracer)</h3><span><span class="meta">Novembre 2026</span> <span class="status wip">En cours</span></span></summary>
+   <div class="tpbody">
+
+    <h4>Contexte et objectif</h4>
+    <p>L'entreprise fictive <strong>Medilog Services</strong> possède trois sites : <strong>Melun</strong> (siège), <strong>Montereau</strong> et <strong>Fontainebleau</strong>. L'objectif est de relier les trois sites, de fournir automatiquement une adresse IP aux postes, de restreindre l'accès au réseau d'administration, de sécuriser l'accès aux routeurs et de publier un intranet.</p>
+
+    <h4>Travail réalisé</h4>
+    <ul>
+     <li>Interconnexion des trois sites par des liaisons WAN entre routeurs (réseau 172.16.0.x).</li>
+     <li>Segmentation en réseaux : administration (192.168.10.0), utilisateurs (192.168.20.0), serveurs (192.168.30.0).</li>
+     <li><strong>DHCP</strong> configuré sur les routeurs pour les postes utilisateurs.</li>
+     <li><strong>DNS / intranet</strong> : <code>intranet.medilog.local</code> pointe vers 192.168.30.10.</li>
+     <li>Accès aux routeurs en <strong>SSH version 2 uniquement</strong> (Telnet refusé), compte local et bannière d'avertissement.</li>
+     <li><strong>ACL étendues</strong> : les utilisateurs accèdent au serveur mais pas au réseau d'administration.</li>
+    </ul>
+
+    <h4>Plan d'adressage</h4>
+    <div class="tablewrap"><table>
+     <tr><th>Site</th><th>Poste</th><th>Adresse IP</th><th>Passerelle</th></tr>
+     <tr><td>Melun</td><td>PC-USERS-MEL</td><td>192.168.20.21</td><td>192.168.20.1</td></tr>
+     <tr><td>Montereau</td><td>PC-USERS-MON</td><td>10.10.20.21</td><td>10.10.20.1</td></tr>
+     <tr><td>Fontainebleau</td><td>PC-USERS-FON</td><td>10.20.20.21</td><td>10.20.20.1</td></tr>
+     <tr><td>Serveur</td><td>Intranet / DNS</td><td>192.168.30.10</td><td>-</td></tr>
+    </table></div>
+
+    <h4>1. Sécurisation de l'accès aux routeurs (SSH)</h4>
+    <p>Création d'un compte local et d'un nom de domaine, génération des clés RSA 1024 bits, puis SSH v2 activé sur les lignes VTY avec <code>transport input ssh</code>. Le mot de passe est masqué sur la capture.</p>
+    <div class="gal">
+     <figure><img src="01-r-mel-config-ssh.jpg" alt="Configuration SSH de R-MEL"><figcaption>R-MEL : SSH v2, clés RSA, bannière, <code>show ip ssh</code></figcaption></figure>
+     <figure><img src="02-r-mon-ssh-dhcp.jpg" alt="SSH et DHCP sur R-MON"><figcaption>R-MON : SSH activé et baux DHCP</figcaption></figure>
+     <figure><img src="03-r-fon-ssh-dhcp.jpg" alt="SSH et DHCP sur R-FON"><figcaption>R-FON : SSH activé et baux DHCP</figcaption></figure>
+     <figure><img src="04-pc-admin-mel-ssh-telnet.jpg" alt="Test SSH et Telnet"><figcaption>PC-ADMIN : connexion SSH avec la bannière ; Telnet fermé</figcaption></figure>
+    </div>
+
+    <h4>2. Adressage automatique (DHCP) et DNS</h4>
+    <p>Chaque poste utilisateur reçoit son adresse, sa passerelle et le suffixe DNS <code>medilog.local</code> (vérifié avec <code>ipconfig</code>). Le nom de l'intranet est résolu avec <code>nslookup</code>.</p>
+    <div class="gal">
+     <figure><img src="05-pc-users-mel-ipconfig.jpg" alt="ipconfig Melun"><figcaption>PC-USERS-MEL : 192.168.20.21</figcaption></figure>
+     <figure><img src="06-pc-users-mon-dns-ipconfig.jpg" alt="nslookup Montereau"><figcaption>PC-USERS-MON : <code>nslookup intranet.medilog.local</code> puis <code>ipconfig</code></figcaption></figure>
+     <figure><img src="07-pc-users-fon-dns-ipconfig.jpg" alt="nslookup Fontainebleau"><figcaption>PC-USERS-FON : résolution DNS et adresse reçue</figcaption></figure>
+    </div>
+
+    <h4>3. Connectivité entre les sites</h4>
+    <p>Depuis le poste d'administration, les passerelles de tous les réseaux répondent aux <code>ping</code>. Le TTL de 254 ou 255 montre le passage par les routeurs. Seul le premier paquet est parfois perdu, le temps de la résolution ARP.</p>
+    <div class="gal">
+     <figure><img src="08-pc-admin-mel-ping-melun.jpg" alt="Ping passerelles Melun"><figcaption>PC-ADMIN : ping des passerelles de Melun</figcaption></figure>
+     <figure><img src="09-pc-admin-mel-ping-sites.jpg" alt="Ping inter-sites"><figcaption>PC-ADMIN : ping des routeurs de Montereau et Fontainebleau</figcaption></figure>
+    </div>
+
+    <h4>4. Filtrage par ACL</h4>
+    <p>Depuis chaque site, un poste utilisateur ne peut pas joindre le réseau d'administration (<em>Destination host unreachable</em>, 100 % de perte), mais il joint bien le serveur 192.168.30.10.</p>
+    <div class="gal">
+     <figure><img src="10-pc-users-mel-acl.jpg" alt="ACL Melun"><figcaption>Melun : admin bloqué, serveur accessible</figcaption></figure>
+     <figure><img src="11-pc-users-mon-acl.jpg" alt="ACL Montereau"><figcaption>Montereau : même résultat</figcaption></figure>
+     <figure><img src="12-pc-users-fon-acl.jpg" alt="ACL Fontainebleau"><figcaption>Fontainebleau : même résultat</figcaption></figure>
+    </div>
+
+    <h4>5. Intranet</h4>
+    <p>L'intranet est accessible par son nom depuis les sites distants.</p>
+    <div class="gal">
+     <figure><img src="13-pc-users-mon-intranet.jpg" alt="Intranet Montereau"><figcaption>Montereau : <code>http://intranet.medilog.local</code></figcaption></figure>
+     <figure><img src="14-pc-users-fon-intranet.jpg" alt="Intranet Fontainebleau"><figcaption>Fontainebleau : <code>http://intranet.medilog.local</code></figcaption></figure>
+    </div>
+
+    <h4>Compétences mobilisées</h4>
+    <p>Configuration d'un réseau d'entreprise multi-sites, sécurisation des équipements, filtrage par ACL, tests et validation.</p>
+   </div>
+  </details>
+
+ </div>
+</section>
+
+<footer>© 2026 Christiana Emelia Akuteye. Tous droits réservés. · <a href="index.html">Retour à l'accueil</a></footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  document.querySelectorAll('.year').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  document.getElementById(b.dataset.year).classList.add('on');
+ });
+});
+</script>
+</body>
+</html>
